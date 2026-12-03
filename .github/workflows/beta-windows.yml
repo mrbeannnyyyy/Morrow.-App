@@ -48,6 +48,7 @@ jobs:
           Copy-Item .beta-packaging/electron-builder.beta.yml electron-builder.beta.yml -Force
           New-Item -ItemType Directory -Force build | Out-Null
           Copy-Item .beta-packaging/build/icon.ico build/icon.ico -Force
+          Copy-Item .beta-packaging/electron/main.ts electron/main.ts -Force
 
       - name: Build Windows beta installer
         run: npm run build
