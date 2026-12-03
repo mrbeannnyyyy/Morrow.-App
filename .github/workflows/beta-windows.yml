@@ -53,7 +53,7 @@ jobs:
         run: npm run build
 
       - name: Package Windows beta installer
-        run: npx electron-builder --win nsis --x64 --config electron-builder.beta.yml
+        run: npx electron-builder --win nsis --x64 --config electron-builder.beta.yml --publish never
 
       - name: Attach installer to the beta release
         uses: softprops/action-gh-release@v2
