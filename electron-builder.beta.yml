@@ -26,6 +26,20 @@ mac:
       schemes:
         - http
         - https
+win:
+  icon: build/icon.ico
+  forceCodeSigning: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Morrow-Beta-${version}-Setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Morrow Beta
 dmg:
   title: Morrow Beta ${version}
   icon: build/icon.icns
