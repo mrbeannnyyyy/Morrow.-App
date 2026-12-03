@@ -180,7 +180,7 @@
 .address-suggest-anchor .address{width:100%;max-width:none;margin:0}
 .search-suggest-anchor{position:relative;width:100%;max-width:690px;margin:0 auto;z-index:4}
 .search-suggest-anchor .hero-search{width:100%;max-width:none;margin:0}
-.suggestion-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;overflow:hidden;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 16px 40px #20181220;animation:suggestions-in .14s ease-out both}
+.suggestion-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;max-height:228px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 16px 40px #20181220;animation:suggestions-in .14s ease-out both}
 .suggestion-item{width:100%;min-height:48px;display:flex;align-items:center;gap:11px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;cursor:pointer;transition:background .13s ease}
 .suggestion-item:hover,.suggestion-item.active{background:var(--soft)}
 .suggestion-icon{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--tint);color:var(--accent)}
