@@ -23,6 +23,13 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
 
+      - name: Check out Windows packaging for an existing beta tag
+        if: ${{ inputs.tag != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .beta-packaging
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -34,8 +41,19 @@ jobs:
         # Resolve the manifest on the runner so old beta tags can still build.
         run: npm install --package-lock=false
 
+      - name: Add Windows packaging config to the existing beta source
+        if: ${{ inputs.tag != '' }}
+        shell: pwsh
+        run: |
+          Copy-Item .beta-packaging/electron-builder.beta.yml electron-builder.beta.yml -Force
+          New-Item -ItemType Directory -Force build | Out-Null
+          Copy-Item .beta-packaging/build/icon.ico build/icon.ico -Force
+
       - name: Build Windows beta installer
-        run: npm run package:win:beta
+        run: npm run build
+
+      - name: Package Windows beta installer
+        run: npx electron-builder --win nsis --x64 --config electron-builder.beta.yml
 
       - name: Attach installer to the beta release
         uses: softprops/action-gh-release@v2
